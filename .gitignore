@@ -1,0 +1,16 @@
+# Dépendances et compilations
+node_modules/
+**/node_modules/
+frontend/dist/
+backend/dist/
+coverage/
+
+# Configuration et secrets
+.env
+.env.*
+!.env.example
+
+# Sauvegardes, journaux et fichiers temporaires
+sauvegarde/
+*.log
+.DS_Store
