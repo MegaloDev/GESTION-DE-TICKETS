@@ -170,3 +170,4 @@ bash scripts/test_security.sh
 
 Le script utilise les sept comptes de démonstration, ne montre pas les tokens et vérifie les six refus attendus. Il ne doit être lancé que sur la base de démonstration : il suppose les noms et les relations créés par `02_donnees.js`.
 # ExamenMi_Mongo
+# GESTION-DE-TICKETS
