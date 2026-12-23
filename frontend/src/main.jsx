@@ -90,9 +90,22 @@ function App() {
     catch (e) { fail(e); } finally { setBusy(false); }
   }
   async function createProject(e) {
-    e.preventDefault(); const form = new FormData(e.currentTarget);
-    try { await api.post('/projects', { nom: form.get('nom'), description: form.get('description') }); await loadProjects(); e.currentTarget.reset(); flash('Projet créé.'); }
-    catch (e) { fail(e); }
+  e.preventDefault();
+  const formElement = e.currentTarget;
+  const form = new FormData(formElement);
+
+  try {
+    await api.post('/projects', {
+      nom: form.get('nom'),
+      description: form.get('description')
+    });
+
+    await loadProjects();
+    formElement.reset();
+    flash('Projet créé.');
+   } catch (e) {
+    fail(e);
+    }
   }
   async function updateProject(e) {
     e.preventDefault(); const form = new FormData(e.currentTarget);
@@ -115,9 +128,25 @@ function App() {
     catch (e) { fail(e); }
   }
   async function createTicket(e) {
-    e.preventDefault(); const f = new FormData(e.currentTarget);
-    try { await api.post('/tickets', { projectId: project._id, titre: f.get('titre'), description: f.get('description'), dateEstimation: f.get('dateEstimation'), assignees: f.getAll('assignees') }); await loadTickets(); e.currentTarget.reset(); flash('Ticket créé.'); }
-    catch (e) { fail(e); }
+  e.preventDefault();
+  const formElement = e.currentTarget;
+  const f = new FormData(formElement);
+
+  try {
+    await api.post('/tickets', {
+      projectId: project._id,
+      titre: f.get('titre'),
+      description: f.get('description'),
+      dateEstimation: f.get('dateEstimation'),
+      assignees: f.getAll('assignees')
+    });
+
+    await loadTickets();
+    formElement.reset();
+    flash('Ticket créé.');
+    } catch (e) {
+      fail(e);
+    }
   }
   async function changeStatus(t, statut) {
     try { await api.put(`/tickets/${t._id}`, { statut }); await loadTickets(); }
@@ -133,9 +162,23 @@ function App() {
     catch (e) { fail(e); }
   }
   async function addComment(e) {
-    e.preventDefault(); const contenu = new FormData(e.currentTarget).get('contenu');
-    try { await api.post('/comments', { ticketId: selectedTicket._id, contenu }); const r = await api.get(`/comments/ticket/${selectedTicket._id}`); setComments(r.data); e.currentTarget.reset(); flash('Commentaire ajouté.'); }
-    catch (e) { fail(e); }
+  e.preventDefault();
+  const formElement = e.currentTarget;
+  const contenu = new FormData(formElement).get('contenu');
+
+  try {
+    await api.post('/comments', {
+      ticketId: selectedTicket._id,
+      contenu
+    });
+
+    const r = await api.get(`/comments/ticket/${selectedTicket._id}`);
+    setComments(r.data);
+    formElement.reset();
+    flash('Commentaire ajouté.');
+    } catch (e) {
+     fail(e);
+    }
   }
   async function editComment(c) {
     const contenu = window.prompt('Modifier le commentaire :', c.contenu);
